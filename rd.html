@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b2545">
+<title>Recurring Deposit (RD) | ArthSiddhi</title>
+<style>
+:root{--navy:#0b2545;--navy2:#133863;--gold:#d49b1a;--goldbg:#fffbeb;--bg:#f1f5f9;--text:#1e293b;--muted:#64748b;--border:#e2e8f0;--green:#0f9d58}
+*{box-sizing:border-box}body{margin:0;padding:18px;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
+.page{max-width:760px;margin:0 auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}.brand{font-weight:800;color:var(--navy);font-size:clamp(20px,4vw,28px)}.brand span{color:var(--gold)}.back{color:var(--navy);font-weight:700;text-decoration:none;border:1px solid var(--border);background:white;border-radius:9px;padding:10px 13px}
+.card{background:#fff;border-radius:16px;padding:22px;box-shadow:0 6px 24px #0b254514;border-top:5px solid var(--navy)}
+h1{margin:0;color:var(--navy);font-size:26px}.intro{color:var(--muted);margin:7px 0 20px;line-height:1.5}
+.label{display:block;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:18px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.years{grid-template-columns:repeat(5,1fr)}
+.pill{padding:12px 5px;border:1.5px solid var(--border);background:#f8fafc;border-radius:9px;font-weight:800;color:var(--navy);cursor:pointer}
+.pill.active{background:var(--navy);border-color:var(--navy);color:white}.rate{display:block;font-size:11px;color:var(--gold);margin-top:4px}.pill.active .rate{color:#fde68a}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:20px 0 14px}.stat{padding:14px 8px;text-align:center;border:1px solid var(--border);border-radius:11px;background:#f8fafc}.stat.gold{background:var(--goldbg);border-color:#fde68a}.stat.green{background:#ecfdf5;border-color:#a7f3d0}.stat small{display:block;color:var(--muted);font-weight:700;font-size:12px}.stat strong{display:block;margin-top:6px;color:var(--navy);font-size:clamp(15px,3vw,20px)}.stat.gold strong{color:#b45309}.stat.green strong{color:var(--green)}
+.details{background:#f8fafc;border:1px solid var(--border);border-radius:12px;padding:12px 15px}.row{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px dashed var(--border);font-size:14px}.row:last-child{border:0}.row span:first-child{color:var(--muted);font-weight:600}.row span:last-child{font-weight:800;text-align:right}.row.highlight{background:#eff6ff;margin:7px -7px -3px;padding:12px 9px;border-radius:8px;color:var(--navy);font-size:16px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.action{padding:12px;border:0;border-radius:9px;color:#fff;font-weight:800;cursor:pointer}.wa{background:#128c7e}.pdf{background:var(--navy)}
+.chart-toggle{width:100%;padding:11px;background:#f1f5f9;border:1px solid var(--border);border-radius:8px;color:var(--navy);font-weight:800;cursor:pointer}.chart{display:none;overflow-x:auto;border:1px solid var(--border);border-radius:10px;margin-top:9px}.chart.open{display:block}table{width:100%;border-collapse:collapse;min-width:580px;font-size:13px}th,td{padding:10px 8px;text-align:right;border-bottom:1px solid var(--border)}th{background:var(--navy);color:#fff}th:first-child,td:first-child{text-align:left;font-weight:800}tr:nth-child(even){background:#f8fafc}
+.note{margin-top:17px;padding-top:13px;border-top:1px solid var(--border);text-align:center;color:var(--muted);font-size:12px;line-height:1.5}
+@media(max-width:520px){body{padding:10px}.card{padding:15px}.grid{gap:6px}.pill{font-size:13px;padding:11px 3px}.years .pill{font-size:12px}.row{font-size:12px}.stats{gap:5px}.stat{padding:12px 4px}.actions{grid-template-columns:1fr}}
+@media print{body{background:white;padding:0}.card{box-shadow:none;border:0}.top,.actions,.chart-toggle{display:none!important}.chart{display:block!important}}
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="top"><div class="brand">Arth<span>Siddhi</span></div><a class="back" href="./">← Back</a></header>
+  <section class="card">
+    <h1>Recurring Deposit (RD)</h1>
+    <p class="intro">Choose your monthly deposit and saving period to view the estimated deposits, interest earned and maturity value.</p>
+    <span class="label">Monthly RD Deposit Slab</span>
+    <div class="grid" id="rdSlabs">
+      <button class="pill active" data-amount="500">₹500</button><button class="pill" data-amount="1000">₹1,000</button><button class="pill" data-amount="2000">₹2,000</button><button class="pill" data-amount="5000">₹5,000</button><button class="pill" data-amount="10000">₹10,000</button><button class="pill" data-amount="20000">₹20,000</button>
+    </div>
+    <span class="label">Select Duration & Interest Rate</span>
+    <div class="grid years" id="rdYears">
+      <button class="pill active" data-year="1">1 Yr<span class="rate">7.25%</span></button><button class="pill" data-year="2">2 Yrs<span class="rate">8.00%</span></button><button class="pill" data-year="3">3 Yrs<span class="rate">8.25%</span></button><button class="pill" data-year="4">4 Yrs<span class="rate">8.50%</span></button><button class="pill" data-year="5">5 Yrs<span class="rate">9.00%</span></button>
+    </div>
+    <div class="stats">
+      <div class="stat"><small>Total Deposits</small><strong id="rdDepCard">₹6,000</strong></div>
+      <div class="stat gold"><small>Interest Earned</small><strong id="rdIntCard">₹218</strong></div>
+      <div class="stat green"><small>Maturity Value</small><strong id="rdMatCard">₹6,218</strong></div>
+    </div>
+    <div class="details">
+      <div class="row"><span>Monthly Deposit</span><span id="rdDetMonthly">₹500</span></div>
+      <div class="row"><span>Duration & Rate</span><span id="rdDetRate">1 Year (12 Months) @ 7.25%</span></div>
+      <div class="row"><span>Total Principal Deposited</span><span id="rdDetPrincipal">₹6,000</span></div>
+      <div class="row"><span>Total Interest Earned</span><span id="rdDetInterest">₹218</span></div>
+      <div class="row highlight"><span>Maturity Amount</span><span id="rdDetMaturity">₹6,218</span></div>
+    </div>
+    <div class="actions"><button class="action wa" id="shareWA">Share on WhatsApp</button><button class="action pdf" id="printPdf">Print / Save PDF</button></div>
+    <button class="chart-toggle" id="chartToggle">View Full RD Rate Chart ▼</button>
+    <div class="chart" id="rdChartWrap"><table><thead><tr><th>Monthly Deposit</th><th>1 Yr (7.25%)</th><th>2 Yr (8.00%)</th><th>3 Yr (8.25%)</th><th>4 Yr (8.50%)</th><th>5 Yr (9.00%)</th></tr></thead><tbody id="rdChartBody"></tbody></table></div>
+    <footer class="note">ArthSiddhi Credit Co-operative Society Ltd. • Empowering Members. Enriching Lives.<br>Illustrative RD values follow the same calculation logic as the reference RD calculator.</footer>
+  </section>
+</main>
+<script>
+const rdRates={1:7.25,2:8,3:8.25,4:8.5,5:9};
+const rdBaseInterest500={1:218,2:960,3:2228,4:4080,5:6750};
+let rdMonthly=500,rdYear=1,rdQuote={};
+const fmt=n=>'₹ '+Math.round(n).toLocaleString('en-IN');
+function getRdFigures(monthly,yr){const months=yr*12;const principal=monthly*months;const interest=Math.round(rdBaseInterest500[yr]*(monthly/500));return{months,principal,interest,maturity:principal+interest,rate:rdRates[yr]};}
+function calcRd(){const d=getRdFigures(rdMonthly,rdYear);
+ document.getElementById('rdDepCard').textContent=fmt(d.principal);
+ document.getElementById('rdIntCard').textContent=fmt(d.interest);
+ document.getElementById('rdMatCard').textContent=fmt(d.maturity);
+ document.getElementById('rdDetMonthly').textContent=fmt(rdMonthly);
+ document.getElementById('rdDetRate').textContent=rdYear+' Year'+(rdYear>1?'s':'')+' ('+d.months+' Months) @ '+d.rate.toFixed(2)+'%';
+ document.getElementById('rdDetPrincipal').textContent=fmt(d.principal);
+ document.getElementById('rdDetInterest').textContent=fmt(d.interest);
+ document.getElementById('rdDetMaturity').textContent=fmt(d.maturity);
+ rdQuote={monthly:fmt(rdMonthly),duration:rdYear+' Year'+(rdYear>1?'s':'')+' ('+d.months+' Months)',rate:d.rate.toFixed(2)+'%',principal:fmt(d.principal),interest:fmt(d.interest),maturity:fmt(d.maturity)};
+}
+document.querySelectorAll('#rdSlabs [data-amount]').forEach(btn=>btn.addEventListener('click',()=>{rdMonthly=Number(btn.dataset.amount);document.querySelectorAll('#rdSlabs .pill').forEach(x=>x.classList.toggle('active',x===btn));calcRd();}));
+document.querySelectorAll('#rdYears [data-year]').forEach(btn=>btn.addEventListener('click',()=>{rdYear=Number(btn.dataset.year);document.querySelectorAll('#rdYears .pill').forEach(x=>x.classList.toggle('active',x===btn));calcRd();}));
+function buildRdChart(){const slabs=[500,1000,2000,5000,10000,20000];document.getElementById('rdChartBody').innerHTML=slabs.map(s=>'<tr><td>'+fmt(s)+'</td>'+[1,2,3,4,5].map(y=>'<td>'+fmt(getRdFigures(s,y).maturity)+'</td>').join('')+'</tr>').join('');}
+document.getElementById('shareWA').addEventListener('click',()=>{const msg=['*ArthSiddhi Credit Co-operative Society Ltd.*','_Recurring Deposit (RD) Quotation_','', '• Monthly Deposit: '+rdQuote.monthly,'• Duration: '+rdQuote.duration,'• Interest Rate: '+rdQuote.rate,'• Total Deposits: '+rdQuote.principal,'• Interest Earned: '+rdQuote.interest,'• *Maturity Value: '+rdQuote.maturity+'*'].join('\n');window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank','noopener');});
+document.getElementById('printPdf').addEventListener('click',()=>window.print());
+document.getElementById('chartToggle').addEventListener('click',()=>{const box=document.getElementById('rdChartWrap');const open=box.classList.toggle('open');document.getElementById('chartToggle').textContent=open?'Hide Full RD Rate Chart ▲':'View Full RD Rate Chart ▼';});
+calcRd();buildRdChart();
+</script>
+</body>
+</html>
